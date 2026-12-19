@@ -1,0 +1,8 @@
+{
+  "appId": "com.saltyscruffy.starburststickers",
+  "appName": "Starburst Stickers",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffe4f1"
+  }
+}

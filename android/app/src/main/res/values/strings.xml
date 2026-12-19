@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Starburst Stickers</string>
+    <string name="title_activity_main">Starburst Stickers</string>
+    <string name="package_name">com.saltyscruffy.starburststickers</string>
+    <string name="custom_url_scheme">com.saltyscruffy.starburststickers</string>
+</resources>

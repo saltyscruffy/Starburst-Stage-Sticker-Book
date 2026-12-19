@@ -23,3 +23,13 @@ Open `index.html` in any modern browser. Progress is saved in that browser.
 | Sell spares | Common 5, Uncommon 12, Rare 30, Epic 75, Legendary 200 |
 | Complete a page | +100 |
 | Every 50 different stickers | +250 |
+
+## Android and Fire tablet app
+Every push to `main` builds an Android app with GitHub Actions (Capacitor wraps the game).
+
+Direct download of the newest version:
+https://github.com/saltyscruffy/starburst-stage-sticker-book/releases/latest/download/StarburstStickers.apk
+
+Each build is signed with the same key (`android/app/starburst.keystore`), so a new version installs over the old one and keeps saved progress.
+
+To build locally: `npm ci`, `npm run sync`, then open `android/` in Android Studio.

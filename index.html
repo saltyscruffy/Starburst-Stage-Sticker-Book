@@ -8,8 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe4f1,#2a0c2f);--bg2:light-dark(#ffd0e7,#3a1240);--ink:light-dark(#3a1450,#fff1fa);--soft:light-dark(#7a4a8c,#e9c4f0);--card:light-dark(#fff,#4a1a52);--pk:#ff4f9a;--yl:#ffc93c;--bl:#3d7bff;--mn:#18c99a;--page:#fffaf2}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffe4f1;--bg2:#ffd0e7;--ink:#3a1450;--soft:#7a4a8c;--card:#fff;--hs:#fff;--pk:#ff4f9a;--yl:#ffc93c;--bl:#3d7bff;--mn:#18c99a;--page:#fffaf2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a0c2f;--bg2:#3a1240;--ink:#fff1fa;--soft:#e9c4f0;--card:#4a1a52;--hs:#5a1a5f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a0c2f;--bg2:#3a1240;--ink:#fff1fa;--soft:#e9c4f0;--card:#4a1a52;--hs:#5a1a5f}
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fonts/fredoka.woff2) format("woff2")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg) radial-gradient(circle at 20% 10%,var(--bg2) 0 18%,transparent 19%) ,var(--bg);color:var(--ink);font:17px/1.4 Fredoka,"Baloo 2","Comic Sans MS",system-ui,sans-serif;overflow-x:clip;user-select:none}
@@ -48,7 +50,7 @@ body.sub .top .back{display:grid;place-items:center}
 
 <style>
 #menu .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:10px}
-#menu h1{font-size:clamp(40px,8vw,72px);line-height:1;margin:0;color:var(--pk);text-shadow:0 4px 0 light-dark(#fff,#5a1a5f),0 8px 0 rgba(0,0,0,.08)}
+#menu h1{font-size:clamp(40px,8vw,72px);line-height:1;margin:0;color:var(--pk);text-shadow:0 4px 0 var(--hs),0 8px 0 rgba(0,0,0,.08)}
 #menu .sub1{font-size:clamp(24px,4.5vw,38px);font-weight:600;margin:4px 0 14px;color:var(--ink)}
 #menu .intro{color:var(--soft);margin:0 0 14px;max-width:34ch}
 .heroArt{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
@@ -56,7 +58,7 @@ body.sub .top .back{display:grid;place-items:center}
 @keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
 .prog{background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .prog b{font-size:20px}
-.bar{height:20px;border-radius:12px;background:light-dark(#ffe4f1,#2a0c2f);overflow:hidden;margin-top:6px}
+.bar{height:20px;border-radius:12px;background:var(--bg);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pk),var(--yl));border-radius:12px;transition:width .6s}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 .tile{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:26px;color:#fff;text-align:left;box-shadow:0 7px 0 rgba(0,0,0,.18);transition:transform .15s}
@@ -172,9 +174,9 @@ body.sub .top .back{display:grid;place-items:center}
 .pg h3{margin:0 0 3%;font-size:clamp(12px,2vw,20px);text-align:center;color:var(--hc,#c2185b);display:flex;align-items:center;justify-content:center;gap:6px}
 .pg h3 svg{width:1.2em;height:1.2em}
 .grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4%}
-.slot{position:relative;border-radius:12px;border:2px dashed color-mix(in srgb,var(--rc) 55%,#ddd);background:color-mix(in srgb,var(--rc) 8%,#fff);display:grid;place-items:center;padding:3%;transition:transform .15s}
+.slot{position:relative;border-radius:12px;border:2px dashed var(--rm);background:var(--rl);display:grid;place-items:center;padding:3%;transition:transform .15s}
 .slot:hover{transform:scale(1.06)}
-.slot .num{font-size:clamp(9px,1.3vw,14px);color:color-mix(in srgb,var(--rc) 70%,#888);font-weight:600}
+.slot .num{font-size:clamp(9px,1.3vw,14px);color:var(--rc);font-weight:600}
 .slot.own{border:0;background:none}
 .slot svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(60,0,50,.3))}
 .slot.own.hol::after{content:"";position:absolute;inset:6%;border-radius:20%;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.7) 48%,transparent 62%);background-size:300% 100%;animation:shine 2.6s linear infinite;mix-blend-mode:soft-light;pointer-events:none}
@@ -484,8 +486,10 @@ const TITLES={menu:'',shop:'Sticker Shop',book:'My Sticker Book',game:'Star Catc
 let cur='menu';
 function go(s){if(cur==='game'&&s!=='game')stopGame();cur=s;document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));document.body.classList.toggle('sub',s!=='menu');$('#topTitle').textContent=TITLES[s];
  if(s==='menu')renderMenu();if(s==='shop')renderShop();if(s==='book')enterBook();if(s==='game')setupGame();scrollTo(0,0);sfx.pop()}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-$('#backBtn').addEventListener('click',()=>go('menu'));
+function nav(s){if(s==='menu'){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}go('menu');return}if(location.hash==='#'+s)go(s);else location.hash=s}
+addEventListener('hashchange',()=>{const s=location.hash.slice(1);closeModal();if($('#po').classList.contains('on')){$('#po').classList.remove('on');opening=null;checkRewards()}go(TITLES[s]!==undefined&&s?s:'menu')});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));
+$('#backBtn').addEventListener('click',()=>{if(history.length>1&&location.hash)history.back();else nav('menu')});
 $('#sndBtn').addEventListener('click',()=>{S.sound=!S.sound;sndIcon();save();sfx.pop()});
 
 /* background sparkles */
@@ -558,7 +562,7 @@ function pageHTML(i){
  if(i===0)return`<div class="inside"><div class="cv">${svg(ST[12])}</div><h3>This sticker book belongs to a superstar!</h3><p>${uniq()} of 500 stickers found</p><p>Tap a sticker to see it big. Tap the arrows or swipe to turn the page.</p></div>`;
  const p=PAGES[i-1];if(!p)return'<div class="inside"><h3>The End</h3><p>Keep collecting!</p></div>';
  const done=p.ids.every(id=>S.owned[id]);
- return`<div class="pg" style="--hc:${p.c}"><h3>${secIcon(p.r)}${p.title}</h3><div class="grid">${p.ids.map(id=>{const s=ST[id-1],n=S.owned[id]||0;return`<button class="slot${n?' own':''}${n&&(s.rar==='L'||s.rar==='E')?' hol':''}" style="--rc:${RAR[s.rar].c}" data-id="${id}" aria-label="${n?s.name:'Empty slot '+id}">${n?svg(s):`<span class="num">#${id}</span>`}${n>1?`<i class="cnt">x${n}</i>`:''}</button>`}).join('')}</div>${done?`<svg class="done" viewBox="0 0 100 100">${star(50,50,46,'#ffc93c','stroke="#fff" stroke-width="5"')}</svg>`:''}<div class="pno">${i}</div></div>`}
+ return`<div class="pg" style="--hc:${p.c}"><h3>${secIcon(p.r)}${p.title}</h3><div class="grid">${p.ids.map(id=>{const s=ST[id-1],n=S.owned[id]||0;return`<button class="slot${n?' own':''}${n&&(s.rar==='L'||s.rar==='E')?' hol':''}" style="--rc:${RAR[s.rar].c};--rm:${shade(RAR[s.rar].c,.45)};--rl:${shade(RAR[s.rar].c,.92)}" data-id="${id}" aria-label="${n?s.name:'Empty slot '+id}">${n?svg(s):`<span class="num">#${id}</span>`}${n>1?`<i class="cnt">x${n}</i>`:''}</button>`}).join('')}</div>${done?`<svg class="done" viewBox="0 0 100 100">${star(50,50,46,'#ffc93c','stroke="#fff" stroke-width="5"')}</svg>`:''}<div class="pno">${i}</div></div>`}
 function renderSpread(){$('#pL').innerHTML=pageHTML(spread*2);$('#pR').innerHTML=pageHTML(spread*2+1);ctl()}
 function ctl(){const op=$('#album').classList.contains('opened');$('#prevBtn').disabled=!op||spread===0;$('#nextBtn').disabled=!op&&false||spread>=SPREADS-1;$('#pgInfo').textContent=op?`Pages ${spread*2}-${spread*2+1}`:'Tap to open'}
 function coverFront(){return`<h4>Starburst Stage</h4><div class="cv">${svg(ST[14])}</div><h4 style="font-size:clamp(14px,2.4vw,24px)">Sticker Book</h4><span>Tap to open!</span>`}
@@ -623,13 +627,13 @@ gc.addEventListener('pointerdown',e=>{if(!G)return;const r=gc.getBoundingClientR
 function endGame(){const sc=G.score;stopGame();const best=sc>S.best;if(best)S.best=sc;
  if(sc>0)addCoins(sc);else save();
  modal(`<h3>${sc>=60?'Amazing!':sc>=30?'Great catching!':'Nice try!'}</h3><p>You caught stars worth</p><div style="font-size:52px;font-weight:700;color:#e09a00;display:flex;align-items:center;gap:8px">${coinSVG.replace(/24/g,'48')} ${sc}</div><p>${best&&sc>0?'New best score!':'Best score: '+S.best}</p><div class="pob"><button class="btn g" id="again">Play again</button><button class="btn" id="toShop">Go buy packs</button></div>`);
- $('#again').onclick=()=>{closeModal();$('#gGo').click()};$('#toShop').onclick=()=>{closeModal();go('shop')};$('#gStart').style.display='flex';drawGame()}
+ $('#again').onclick=()=>{closeModal();$('#gGo').click()};$('#toShop').onclick=()=>{closeModal();nav('shop')};$('#gStart').style.display='flex';drawGame()}
 
 /* ---------- boot ---------- */
 function start(d){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  const src=saved||(d&&d.owned?d:null);if(src)S=Object.assign(JSON.parse(JSON.stringify(DEF)),src);
  window.claude?.hot?.snapshot?.(()=>S);sndIcon();setCoins();renderMenu();
- if(!saved&&!src)setTimeout(()=>{modal(`<h3>Welcome, superstar!</h3><div class="big">${svg(ST[12])}</div><p>Here are 500 coins to start your collection. Open packs, find stickers and fill your book!</p><button class="btn y" id="mOk">Let's go!</button>`);$('#mOk').onclick=()=>{closeModal();go('shop')}},400);save()}
+ if(!saved&&!src)setTimeout(()=>{modal(`<h3>Welcome, superstar!</h3><div class="big">${svg(ST[12])}</div><p>Here are 500 coins to start your collection. Open packs, find stickers and fill your book!</p><button class="btn y" id="mOk">Let's go!</button>`);$('#mOk').onclick=()=>{closeModal();nav('shop')}},400);save()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

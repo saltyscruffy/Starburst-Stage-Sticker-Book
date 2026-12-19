@@ -1,0 +1,55 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install and copy game into the app
+        run: |
+          npm ci
+          npm run sync
+
+      - name: Build APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../StarburstStickers.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StarburstStickers-apk
+          path: StarburstStickers.apk
+
+      - name: Publish download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Starburst Stickers build ${{ github.run_number }}
+          body: Download StarburstStickers.apk below and open it on the Android phone or Fire tablet to install or update.
+          make_latest: true
+          files: StarburstStickers.apk
